@@ -1,0 +1,2 @@
+# ResearchFlow-AI-RAG-Based-Research-Question-Answering-System-Multiple-Papers-
+ResearchFlow AI is an intelligent Retrieval-Augmented Generation (RAG) system designed to help users extract, understand, and synthesize information from research papers in an efficient and scalable manner. The platform enables users to upload multiple PDF documents and ask natural language questions, receiving accurate, context-aware answers .
