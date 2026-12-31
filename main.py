@@ -136,7 +136,31 @@ def load_metadata(filename, metadata_dir=METADATA_DIR):
     return None
 
 
-def create_synthesis_chain(vectorstore, api_key=None):
+def get_available_groq_models(api_key):
+    """Fetch active chat-capable model IDs from the Groq API."""
+    if not api_key:
+        return [MODEL_NAME]
+    try:
+        from groq import Groq
+
+        client = Groq(api_key=api_key)
+        response = client.models.list()
+        excluded_keywords = ("whisper", "tts", "guard", "orpheus", "playai")
+        models = [
+            m.id
+            for m in response.data
+            if getattr(m, "active", True)
+            and not any(kw in m.id.lower() for kw in excluded_keywords)
+        ]
+        if MODEL_NAME in models:
+            models.remove(MODEL_NAME)
+            models.insert(0, MODEL_NAME)
+        return models or [MODEL_NAME]
+    except Exception:
+        return [MODEL_NAME]
+
+
+def create_synthesis_chain(vectorstore, api_key=None, model_name=None):
     """Create the RetrievalQA synthesis chain backed by Groq."""
     resolved_key = api_key or get_groq_api_key()
     if not resolved_key:
@@ -147,7 +171,7 @@ def create_synthesis_chain(vectorstore, api_key=None):
 
     llm = ChatGroq(
         groq_api_key=resolved_key,
-        model_name=MODEL_NAME,
+        model_name=model_name or MODEL_NAME,
         temperature=TEMPERATURE,
     )
 
