@@ -6,25 +6,7 @@ try:
 except ImportError:
     pass
 
-import sqlite3
-import chromadb
 
-st.write("### Environment Diagnostics")
-
-st.write("ChromaDB version:", chromadb.__version__)
-
-st.write("SQLite version:", sqlite3.sqlite_version)
-
-st.write("SQLite module:", sqlite3.__file__)
-
-st.write("Vector DB path:", os.path.abspath(VECTOR_DB_DIR))
-
-db_file = os.path.join(VECTOR_DB_DIR, "chroma.sqlite3")
-
-st.write("Database exists:", os.path.exists(db_file))
-
-if os.path.exists(db_file):
-    st.write("Database size:", os.path.getsize(db_file))
 import streamlit as st
 import os
 import shutil
